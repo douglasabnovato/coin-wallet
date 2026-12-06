@@ -12,30 +12,33 @@ export const UNDO_MS = 10000;
 function Table() {
   const expenses = useSelector((state) => state.wallet.expenses);
   const dispatch = useDispatch();
-  const [removed, setRemoved] = useState(null);
+  /* Pilha das exclusões que ainda dá para desfazer (#42): "Desfazer" devolve a mais recente primeiro */
+  const [removed, setRemoved] = useState([]);
+  const last = removed[removed.length - 1];
   const timer = useRef(null);
   const undoButton = useRef(null);
 
   const stopTimer = useCallback(() => clearTimeout(timer.current), []);
   const startTimer = useCallback(() => {
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setRemoved(null), UNDO_MS);
+    timer.current = setTimeout(() => setRemoved([]), UNDO_MS);
   }, []);
   useEffect(() => stopTimer, [stopTimer]);
 
   /* Exclui na hora (o requisito pede exclusão imediata, sem diálogo) e oferece desfazer */
   const handleDelete = (expense) => {
     dispatch(deleteExpense(expense.id));
-    setRemoved(expense);
+    setRemoved((pilha) => [...pilha, expense]);
     startTimer();
   };
 
-  /* O botão da linha some: o foco vai para "Desfazer", senão cairia no início da página */
+  /* O botão da linha some: o foco vai para "Desfazer", senão cairia no início da página.
+     Enquanto houver exclusões na pilha, o foco fica em "Desfazer" para devolver a próxima */
   useEffect(() => {
-    if (removed) undoButton.current?.focus();
+    if (removed.length) undoButton.current?.focus();
   }, [removed]);
 
-  /* Depois de desfazer, o foco volta ao "Excluir" da linha devolvida */
+  /* Depois de desfazer a última da pilha, o foco volta ao "Excluir" da linha devolvida */
   const [restoredId, setRestoredId] = useState(null);
   useEffect(() => {
     if (restoredId === null) return;
@@ -46,10 +49,10 @@ function Table() {
   /* Se uma despesa nova já usou o id (nextId = maior id + 1), a devolvida ganha um id novo */
   const handleUndo = () => {
     stopTimer();
-    const id = expenses.some((e) => e.id === removed.id) ? nextId(expenses) : removed.id;
-    dispatch(restoreExpense({ ...removed, id }));
-    setRestoredId(id);
-    setRemoved(null);
+    const id = expenses.some((e) => e.id === last.id) ? nextId(expenses) : last.id;
+    dispatch(restoreExpense({ ...last, id }));
+    if (removed.length === 1) setRestoredId(id);
+    setRemoved(removed.slice(0, -1));
   };
 
   /* Pausa o tempo só se o foco sair do aviso de verdade */
@@ -63,13 +66,16 @@ function Table() {
       className="undo-notice"
       role="status"
       onMouseEnter={ stopTimer }
-      onMouseLeave={ (event) => removed && !event.currentTarget.contains(document.activeElement) && startTimer() }
+      onMouseLeave={ (event) => removed.length > 0 && !event.currentTarget.contains(document.activeElement) && startTimer() }
       onFocus={ stopTimer }
       onBlur={ handleBlur }
     >
-      {removed && (
+      {last && (
         <>
-          <span>{`Despesa excluída: ${removed.description || removed.value}.`}</span>
+          <span>
+            {`Despesa excluída: ${last.description || last.value}.`}
+            {removed.length > 1 && ` Dá para desfazer ${removed.length} exclusões, da mais recente para a mais antiga.`}
+          </span>
           <button type="button" ref={ undoButton } className="secondary" onClick={ handleUndo }>
             Desfazer
           </button>

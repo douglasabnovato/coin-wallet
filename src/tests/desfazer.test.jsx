@@ -94,4 +94,73 @@ describe('desfazer a exclusão', () => {
     expect(wallet(semHotel, restoreExpense(expenses[1])).expenses.map((e) => e.id)).toEqual([0, 1, 2]);
   });
 });
+/* #42: duas ou mais exclusões seguidas; o "Desfazer" devolve da mais recente para a mais antiga */
+describe('desfazer várias exclusões seguidas (#42)', () => {
+  const ids = (store) => store.getState().wallet.expenses.map((e) => [e.id, e.description]);
+
+  test('com uma exclusão só, o aviso não fala em várias', () => {
+    renderWithRouterAndStore(<Wallet />, '/carteira', state(expenses));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Hotel' }));
+    expect(aviso().textContent).toBe('Despesa excluída: Hotel.Desfazer');
+  });
+
+  test('duas exclusões: o aviso diz quantas, e "Desfazer" devolve as duas, a mais recente primeiro', () => {
+    const { store } = renderWithRouterAndStore(<Wallet />, '/carteira', state(expenses));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Hotel' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Cinema' }));
+    expect(aviso().textContent).toContain('Despesa excluída: Cinema. Dá para desfazer 2 exclusões, da mais recente para a mais antiga.');
+    expect(screen.getByRole('button', { name: 'Desfazer' })).toHaveFocus();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
+    expect(ids(store)).toEqual([[0, 'Café'], [2, 'Cinema']]);
+    expect(aviso().textContent).toBe('Despesa excluída: Hotel.Desfazer');
+    // Ainda há o que desfazer: o foco fica em "Desfazer"
+    expect(screen.getByRole('button', { name: 'Desfazer' })).toHaveFocus();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
+    expect(store.getState().wallet.expenses).toStrictEqual(expenses);
+    expect(aviso().textContent).toBe('');
+    expect(screen.getByRole('button', { name: 'Excluir despesa Hotel' })).toHaveFocus();
+  });
+
+  test('três exclusões, até a lista ficar vazia, voltam todas', () => {
+    const { store } = renderWithRouterAndStore(<Wallet />, '/carteira', state(expenses));
+    ['Café', 'Hotel', 'Cinema'].forEach((nome) => fireEvent.click(screen.getByRole('button', { name: `Excluir despesa ${nome}` })));
+    expect(screen.getByText(/Nenhuma despesa cadastrada/)).toBeInTheDocument();
+    expect(aviso().textContent).toContain('Dá para desfazer 3 exclusões');
+    [1, 2, 3].forEach(() => fireEvent.click(screen.getByRole('button', { name: 'Desfazer' })));
+    expect(store.getState().wallet.expenses).toStrictEqual(expenses);
+    expect(screen.getByRole('button', { name: 'Excluir despesa Café' })).toHaveFocus();
+  });
+
+  test('quando o tempo acaba, a pilha inteira some', () => {
+    vi.useFakeTimers();
+    const { store } = renderWithRouterAndStore(<Wallet />, '/carteira', state(expenses));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Hotel' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Cinema' }));
+    act(() => { screen.getByRole('button', { name: 'Desfazer' }).blur(); });
+    act(() => { vi.advanceTimersByTime(UNDO_MS); });
+    expect(aviso().textContent).toBe('');
+    expect(ids(store)).toEqual([[0, 'Café']]);
+    // Uma exclusão nova depois disso começa uma pilha nova, sem as antigas
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Café' }));
+    expect(aviso().textContent).toBe('Despesa excluída: Café.Desfazer');
+  });
+
+  test('se uma despesa nova reaproveitou os ids, cada devolvida ganha um id livre', async () => {
+    vi.spyOn(global, 'fetch').mockResolvedValue({ ok: true, json: async () => rates });
+    const { store } = renderWithRouterAndStore(<Wallet />, '/carteira', state(expenses));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Cinema' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Hotel' }));
+    fireEvent.change(screen.getByLabelText('Valor:'), { target: { value: '2' } });
+    fireEvent.change(screen.getByLabelText('Descrição:'), { target: { value: 'Táxi' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Adicionar despesa' }));
+    await screen.findByRole('cell', { name: 'Táxi' });
+    expect(ids(store)).toEqual([[0, 'Café'], [1, 'Táxi']]);
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
+    expect(ids(store)).toEqual([[0, 'Café'], [1, 'Táxi'], [2, 'Hotel'], [3, 'Cinema']]);
+    vi.restoreAllMocks();
+  });
+});
 /* Fim de desfazer.test.jsx */
