@@ -9,12 +9,28 @@ import './index.css';
 /* Tempo do aviso "Despesa excluída"; pausa com o foco ou o mouse nele (WCAG 2.2.1) */
 export const UNDO_MS = 10000;
 
+/* Texto do aviso. Depois de uma exclusão: o que saiu e, com mais de uma, quantas dá para desfazer.
+   Depois de um desfazer no meio da pilha: o que voltou e qual é a próxima */
+function statusText(removed, returned, nameOf) {
+  const last = removed[removed.length - 1];
+  const restantes = removed.length;
+  if (returned) {
+    const mais = restantes === 1 ? `mais 1: ${nameOf(last)}` : `mais ${restantes}; a próxima: ${nameOf(last)}`;
+    return `Despesa devolvida: ${nameOf(returned)}. Dá para desfazer ${mais}.`;
+  }
+  const contagem = restantes > 1 ? ` Dá para desfazer ${restantes} exclusões, da mais recente para a mais antiga.` : '';
+  return `Despesa excluída: ${nameOf(last)}.${contagem}`;
+}
+
 function Table() {
   const expenses = useSelector((state) => state.wallet.expenses);
   const dispatch = useDispatch();
   /* Pilha das exclusões que ainda dá para desfazer (#42): "Desfazer" devolve a mais recente primeiro */
   const [removed, setRemoved] = useState([]);
   const last = removed[removed.length - 1];
+  /* A que acabou de voltar, para o status dizer o que voltou no desfazer do meio (R19 do #52) */
+  const [returned, setReturned] = useState(null);
+  const nameOf = (expense) => expense.description || expense.value;
   const timer = useRef(null);
   const undoButton = useRef(null);
 
@@ -29,6 +45,7 @@ function Table() {
   const handleDelete = (expense) => {
     dispatch(deleteExpense(expense.id));
     setRemoved((pilha) => [...pilha, expense]);
+    setReturned(null);
     startTimer();
   };
 
@@ -53,6 +70,7 @@ function Table() {
     dispatch(restoreExpense({ ...last, id }));
     if (removed.length === 1) setRestoredId(id);
     setRemoved(removed.slice(0, -1));
+    setReturned(last);
   };
 
   /* Pausa o tempo só se o foco sair do aviso de verdade */
@@ -72,10 +90,7 @@ function Table() {
     >
       {last && (
         <>
-          <span>
-            {`Despesa excluída: ${last.description || last.value}.`}
-            {removed.length > 1 && ` Dá para desfazer ${removed.length} exclusões, da mais recente para a mais antiga.`}
-          </span>
+          <span>{statusText(removed, returned, nameOf)}</span>
           <button type="button" ref={ undoButton } className="secondary" onClick={ handleUndo }>
             Desfazer
           </button>

@@ -28,8 +28,12 @@ const wallet = (state = INITIAL_STATE, action) => {
       editor: state.editor && state.idToEdit !== action.id,
     };
   case RESTORE_EXPENSE:
-    /* Ignora se o id já voltou (clique duplo); senão devolve na posição pelo id */
-    if (state.expenses.some((e) => e.id === action.expense.id)) return state;
+    /* Ignora se o id já voltou (clique duplo); senão devolve na posição pelo id.
+       Avisa no console: fora do clique duplo, um id repetido é erro e a despesa não voltaria (R19 do #52) */
+    if (state.expenses.some((e) => e.id === action.expense.id)) {
+      console.warn(`RESTORE_EXPENSE ignorado: o id ${action.expense.id} já está na lista.`);
+      return state;
+    }
     return { ...state, expenses: [...state.expenses, action.expense].sort((a, b) => a.id - b.id) };
   case EDIT_EXPENSE:
     return { ...state, editor: true, idToEdit: action.id };

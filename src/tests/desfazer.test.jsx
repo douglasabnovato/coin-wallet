@@ -87,9 +87,12 @@ describe('desfazer a exclusão', () => {
     expect(screen.getByRole('button', { name: 'Desfazer' })).toHaveFocus();
   });
 
-  test('a action não duplica uma despesa que já voltou', () => {
+  test('a action não duplica uma despesa que já voltou, e avisa no console', () => {
+    const aviso = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const atual = { ...state(expenses).wallet };
     expect(wallet(atual, restoreExpense(expenses[1]))).toBe(atual);
+    expect(aviso).toHaveBeenCalledWith('RESTORE_EXPENSE ignorado: o id 1 já está na lista.');
+    aviso.mockRestore();
     const semHotel = { ...atual, expenses: [expenses[0], expenses[2]] };
     expect(wallet(semHotel, restoreExpense(expenses[1])).expenses.map((e) => e.id)).toEqual([0, 1, 2]);
   });
@@ -113,7 +116,8 @@ describe('desfazer várias exclusões seguidas (#42)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
     expect(ids(store)).toEqual([[0, 'Café'], [2, 'Cinema']]);
-    expect(aviso().textContent).toBe('Despesa excluída: Hotel.Desfazer');
+    // O status diz o que voltou e qual é a próxima, e não parece uma exclusão nova
+    expect(aviso().textContent).toBe('Despesa devolvida: Cinema. Dá para desfazer mais 1: Hotel.Desfazer');
     // Ainda há o que desfazer: o foco fica em "Desfazer"
     expect(screen.getByRole('button', { name: 'Desfazer' })).toHaveFocus();
 
@@ -128,7 +132,9 @@ describe('desfazer várias exclusões seguidas (#42)', () => {
     ['Café', 'Hotel', 'Cinema'].forEach((nome) => fireEvent.click(screen.getByRole('button', { name: `Excluir despesa ${nome}` })));
     expect(screen.getByText(/Nenhuma despesa cadastrada/)).toBeInTheDocument();
     expect(aviso().textContent).toContain('Dá para desfazer 3 exclusões');
-    [1, 2, 3].forEach(() => fireEvent.click(screen.getByRole('button', { name: 'Desfazer' })));
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
+    expect(aviso().textContent).toBe('Despesa devolvida: Cinema. Dá para desfazer mais 2; a próxima: Hotel.Desfazer');
+    [1, 2].forEach(() => fireEvent.click(screen.getByRole('button', { name: 'Desfazer' })));
     expect(store.getState().wallet.expenses).toStrictEqual(expenses);
     expect(screen.getByRole('button', { name: 'Excluir despesa Café' })).toHaveFocus();
   });
@@ -145,6 +151,43 @@ describe('desfazer várias exclusões seguidas (#42)', () => {
     // Uma exclusão nova depois disso começa uma pilha nova, sem as antigas
     fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Café' }));
     expect(aviso().textContent).toBe('Despesa excluída: Café.Desfazer');
+  });
+
+  test('uma exclusão nova depois de um desfazer volta a dizer "excluída", com a contagem', () => {
+    renderWithRouterAndStore(<Wallet />, '/carteira', state(expenses));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Hotel' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Cinema' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Café' }));
+    expect(aviso().textContent).toBe('Despesa excluída: Café. Dá para desfazer 2 exclusões, da mais recente para a mais antiga.Desfazer');
+  });
+
+  test('depois de um desfazer no meio, com o foco em "Desfazer", o tempo segue parado', () => {
+    vi.useFakeTimers();
+    renderWithRouterAndStore(<Wallet />, '/carteira', state(expenses));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Hotel' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Cinema' }));
+    const desfazer = screen.getByRole('button', { name: 'Desfazer' });
+    fireEvent.click(desfazer);
+    expect(desfazer).toHaveFocus();
+    act(() => { vi.advanceTimersByTime(UNDO_MS * 2); });
+    expect(aviso().textContent).toBe('Despesa devolvida: Cinema. Dá para desfazer mais 1: Hotel.Desfazer');
+    expect(screen.getByRole('button', { name: 'Desfazer' })).toHaveFocus();
+  });
+
+  test('com um buraco nos ids, a devolvida ganha o maior id + 1, e não o tamanho da lista', async () => {
+    vi.spyOn(global, 'fetch').mockResolvedValue({ ok: true, json: async () => rates });
+    // O Café (id 0) já saiu antes: sobram os ids 1 e 2
+    const { store } = renderWithRouterAndStore(<Wallet />, '/carteira', state([expenses[1], expenses[2]]));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Cinema' }));
+    fireEvent.change(screen.getByLabelText('Valor:'), { target: { value: '2' } });
+    fireEvent.change(screen.getByLabelText('Descrição:'), { target: { value: 'Táxi' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Adicionar despesa' }));
+    await screen.findByRole('cell', { name: 'Táxi' });
+    expect(ids(store)).toEqual([[1, 'Hotel'], [2, 'Táxi']]);
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
+    expect(ids(store)).toEqual([[1, 'Hotel'], [2, 'Táxi'], [3, 'Cinema']]);
+    vi.restoreAllMocks();
   });
 
   test('se uma despesa nova reaproveitou os ids, cada devolvida ganha um id livre', async () => {

@@ -156,7 +156,7 @@ test('só pelo teclado: exclui duas despesas seguidas e desfaz as duas', async (
 
   await page.keyboard.press('Enter');
   await expect(page.getByRole('cell', { name: streaming, exact: true })).toBeVisible();
-  await expect(aviso).toHaveText(`Despesa excluída: ${hotel}.Desfazer`);
+  await expect(aviso).toHaveText(`Despesa devolvida: ${streaming}. Dá para desfazer mais 1: ${hotel}.Desfazer`);
   await expect(page.getByRole('button', { name: 'Desfazer' })).toBeFocused();
 
   await page.keyboard.press('Enter');
