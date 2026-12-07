@@ -136,6 +136,35 @@ test('só pelo teclado: entra, registra, exclui e desfaz, com foco visível em c
   await expect(page.getByRole('button', { name: 'Excluir despesa Táxi' })).toBeFocused();
 });
 
+/* #42: duas exclusões seguidas só pelo teclado; "Desfazer" devolve as duas, a mais recente primeiro, com o aviso num status */
+test('só pelo teclado: exclui duas despesas seguidas e desfaz as duas', async ({ page }) => {
+  await carteiraComDespesas(page);
+  await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
+  const aviso = page.locator('.undo-notice[role="status"]');
+  const hotel = 'Hotel perto da estação central';
+  const streaming = 'Assinatura de streaming';
+
+  await tabAte(page, `Excluir despesa ${hotel}`, 40);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Desfazer' })).toBeFocused();
+  await tabAte(page, `Excluir despesa ${streaming}`);
+  await page.keyboard.press('Enter');
+  await expect(aviso).toContainText(`Despesa excluída: ${streaming}. Dá para desfazer 2 exclusões`);
+  await expect(page.getByRole('button', { name: 'Desfazer' })).toBeFocused();
+  expect(focoVisivel(await focado(page))).toBe(true);
+  await semViolacoes(page);
+
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('cell', { name: streaming, exact: true })).toBeVisible();
+  await expect(aviso).toHaveText(`Despesa devolvida: ${streaming}. Dá para desfazer mais 1: ${hotel}.Desfazer`);
+  await expect(page.getByRole('button', { name: 'Desfazer' })).toBeFocused();
+
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('cell', { name: hotel, exact: true })).toBeVisible();
+  await expect(aviso).toHaveText('');
+  await expect(page.getByRole('button', { name: `Excluir despesa ${hotel}` })).toBeFocused();
+});
+
 /* Edição de despesa (#39): entra só pelo teclado, axe no modo de edição, salva e cancela com destino claro do foco */
 test('só pelo teclado: edita uma despesa, com axe no modo de edição e o foco de volta ao Editar da linha', async ({ page }) => {
   await carteiraComDespesas(page);
