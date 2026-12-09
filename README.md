@@ -4,14 +4,15 @@
 
 Uma solução intuitiva para gestão de despesas pessoais com suporte a múltiplas moedas. A aplicação permite adicionar, editar e excluir registros de gastos, realizando conversões automáticas baseadas em taxas de câmbio em tempo real. Projetada para ser rápida, escalável e fácil de manter.
 
-## Estado e próximos passos (ciclo de 18/11/2026)
+## Estado e próximos passos (ciclo de 18/11/2026, conferido em 09/12/2026)
 
-Site publicado: [coin-wallet-app.netlify.app](https://coin-wallet-app.netlify.app/) (HTTP 200 em 16/11/2026). Vitrine (N2): 11 de 12 critérios atendidos, **Finalizado: sim**. O único aberto depende do responsável: a conta do GoatCounter (#24). Os alertas do Dependabot foram ligados em 16/11/2026 e mostram 0 abertos (15h02), com `npm audit --omit=dev` sem vulnerabilidades. A `main` exige os jobs `verificar` e `e2e` verdes.
+Site publicado: [coin-wallet-app.netlify.app](https://coin-wallet-app.netlify.app/) (HTTP 200 em 09/12/2026). Vitrine (N2): 10 de 12 critérios atendidos, **Finalizado: não** (09/12/2026). Abertos: a segurança (o alerta nº 10 do Dependabot, `cross-spawn` de desenvolvimento, alto, aberto desde 06/12/2026, sem decisão) e a conta do GoatCounter (#24, com o responsável). A `main` exige os jobs `verificar` e `e2e` verdes.
 
 Em 16/11/2026 a contagem foi revista contra a régua: o 11 de 12 anterior era 9 de 12 (acessibilidade sem teste de navegador e segurança com o Dependabot desligado). Detalhes em [docs/MVP.md](docs/MVP.md).
 
 **O que foi feito**
-- Foco na edição de despesa (vai ao Valor e volta ao "Editar" da linha), com axe e teclado no Playwright; ESLint 9 no CI; LCP medido de novo no ar, mediana 2,10 s (#39, #30 e #40, ciclo de 18/11/2026; PR na sprint `developer/sprint-2026-11-19`).
+- Foco na edição de despesa (vai ao Valor e volta ao "Editar" da linha), com axe e teclado no Playwright; ESLint 9 no CI; LCP medido de novo no ar, mediana 2,10 s (#39, #30 e #40, ciclo de 18/11/2026; na `main` pelo PR #49).
+- Desfazer mais de uma exclusão seguida (#42, PR #52, na `main` pelo PR #53, 07/12/2026).
 - Desfazer a exclusão de uma despesa, com aviso anunciado ao leitor de tela, e axe e teclado no Playwright, no CI (#27 e #29, ciclo de 16/11/2026; na `main` pelo PR #43).
 - Contraste dos botões (verde 3:1 virou 5,5:1), página sem rolagem horizontal no celular e login sem título repetido (ciclo de 16/11/2026).
 - Medição com GoatCounter pronta no código, sem cookie e só no site publicado, com o evento `despesa-registrada` ([#37](https://github.com/douglasabnovato/coin-wallet/pull/37)).
@@ -26,7 +27,7 @@ Em 16/11/2026 a contagem foi revista contra a régua: o 11 de 12 anterior era 9 
 **O que queremos fazer**
 
 Próximos passos (rótulo `proximo-passo`, regra de 18/11/2026):
-- [#42](https://github.com/douglasabnovato/coin-wallet/issues/42) Desfazer mais de uma exclusão seguida.
+- Decidir o alerta nº 10 do Dependabot (`cross-spawn`): atualizar para a 7.1.0 ou registrar numa ADR (responsável).
 - [#46](https://github.com/douglasabnovato/coin-wallet/issues/46) Atualizar as dependências de versão maior.
 - [#47](https://github.com/douglasabnovato/coin-wallet/issues/47) Consertar o lint de CSS e rodar no CI.
 
@@ -37,7 +38,7 @@ Com o responsável (`depende-do-responsavel`):
 - [#25](https://github.com/douglasabnovato/coin-wallet/issues/25) Validar com uma pessoa de fora.
 - [#26](https://github.com/douglasabnovato/coin-wallet/issues/26) Confirmar a Netlify como endereço oficial e aposentar o caminho do Pages.
 
-Esperando o merge na `main`: [#30](https://github.com/douglasabnovato/coin-wallet/issues/30), [#39](https://github.com/douglasabnovato/coin-wallet/issues/39) e [#40](https://github.com/douglasabnovato/coin-wallet/issues/40).
+Na `main` desde 19/11/2026 (PR #49), fechadas: [#30](https://github.com/douglasabnovato/coin-wallet/issues/30), [#39](https://github.com/douglasabnovato/coin-wallet/issues/39) e [#40](https://github.com/douglasabnovato/coin-wallet/issues/40).
 
 **Onde está a documentação**
 - Estado e critérios: [docs/MVP.md](docs/MVP.md).
@@ -61,10 +62,10 @@ Esperando o merge na `main`: [#30](https://github.com/douglasabnovato/coin-walle
 npm install
 npm run dev       # http://localhost:5173
 npm run lint      # ESLint 9, também no CI
-npm test          # 58 testes (Vitest)
+npm test          # 66 testes (Vitest)
 npm run build     # gera build/, que a Netlify publica
 npx playwright install chromium
-npm run test:e2e  # 9 testes no navegador sobre o build (rode o build antes), com axe
+npm run test:e2e  # 10 testes no navegador sobre o build (rode o build antes), com axe
 ```
 
 Requer Node 22.12 ou mais novo (o `@axe-core/playwright` 4.14 exige). O CI usa Node 22.
