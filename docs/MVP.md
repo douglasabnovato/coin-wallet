@@ -14,6 +14,14 @@
 
 **Hipótese:** Acreditamos que quem entra na carteira registra uma despesa, porque a conversão para reais é automática. Meta: pelo menos 50% de quem entra registra uma despesa. Saberemos quando, nas 4 primeiras semanas com o painel do GoatCounter ligado, os eventos `despesa-registrada` somarem pelo menos metade das visitas a `/carteira`. Meta decidida pelo coordenador em 10/11/2026 (decisão D1), revisável pelo responsável (#23).
 
+## North Star
+
+**Métrica proposta (#51, 22/12/2026):** despesas registradas por semana no site publicado. É o evento `despesa-registrada` do GoatCounter, que `src/components/WalletForm/index.jsx` registra só depois de a despesa ser aceita. Uma falha na cotação não conta, e editar uma despesa também não.
+
+**Por que esta:** registrar a despesa é a tarefa principal do app. Uma visita só diz que alguém abriu a página. A métrica usa o mesmo evento do "saberemos quando" da hipótese. As visitas a `/carteira` ficam como apoio: a razão entre os dois números mostra quantos entram e não registram. O número é um piso, porque um bloqueador de anúncios pode impedir a contagem.
+
+**Valor de hoje:** ainda não há número. A conta do GoatCounter não existe (#24). Quando existir, o responsável lê o painel, e o número entra aqui com a data e a fonte.
+
 ## 1. Critérios
 
 | # | Critério | Como verificar | Situação em 16/11/2026 | Evidência |
@@ -35,6 +43,7 @@
 
 ## Histórico
 
+- 22/12/2026: seção North Star com a métrica proposta (#51). A contagem não muda.
 - 09/12/2026: 11 → 10 de 12, Finalizado: sim → não. O critério 9 voltou a Parcial: o alerta nº 10 do Dependabot (`cross-spawn` 7.0.6, transitivo de desenvolvimento, alto, GHSA-m6qr-m48x-3xhh, aberto em 06/12/2026, corrigido na 7.1.0) não tem correção nem ADR. Critério 11 com o [run 47722388395](https://github.com/douglasabnovato/coin-wallet/actions/runs/47722388395) (66 Vitest e 10 Playwright). As tarefas 9 e 10 estão na `main` desde 19/11/2026.
 - 18/11/2026: critério 7 medido de novo no ar, já com o ciclo de 16/11/2026 publicado (#40). Mediana 2,10 s (antes 2,29 s). Segue "Atende"; a contagem não muda.
 - 16/11/2026, 15h02: 10 → 11 de 12. O critério 9 era "Parcial" porque a API de alertas do Dependabot respondia 403 (alertas desligados, engenharia#33, #38). O responsável ligou os alertas; a API mostra 0 abertos e o audit de produção, 0 vulnerabilidades.
