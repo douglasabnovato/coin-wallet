@@ -5,3 +5,17 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Arquivos com hash no nome: o nome muda a cada build, então o navegador pode guardar por um ano.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cabeçalhos básicos de segurança em tudo.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
