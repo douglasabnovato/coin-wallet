@@ -1,5 +1,7 @@
 # Plano estratégico — Coin Wallet
 
+> **Registro histórico, de 30/10/2026.** Descreve o projeto naquela data; o que mudou depois não está aqui. O estado de hoje está em [MVP.md](MVP.md).
+
 > Criado em 30/10/2026. Diagnóstico em `AVALIACAO.md`.
 
 ## Objetivo
