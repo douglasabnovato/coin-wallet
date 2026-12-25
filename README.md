@@ -10,7 +10,7 @@ Anote gastos em outras moedas e veja o total em reais, com a cotação do moment
 
 ## O que dá para fazer
 
-- Registrar despesas em dólar, euro e outras moedas (16 em 25/12/2026), com a cotação e a data dela.
+- Registrar despesas em dólar, euro e outras moedas (15 em 25/12/2026), com a cotação e a data dela.
 - Ver o total em reais e os gastos por categoria.
 - Editar, excluir e desfazer a exclusão.
 - Exportar tudo em CSV, que abre no Excel em português.
