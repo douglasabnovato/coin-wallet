@@ -26,7 +26,7 @@ test('entra, registra uma despesa em dólar e vê o total em reais', async ({ pa
   await page.getByRole('button', { name: 'Adicionar despesa' }).click();
   const tabela = page.getByRole('table', { name: 'Despesas cadastradas' });
   await expect(tabela.getByRole('cell', { name: 'Café', exact: true })).toBeVisible();
-  await expect(page.getByTestId('total-field')).toHaveText('50.00');
+  await expect(page.getByTestId('total-field')).toHaveText('50,00');
 });
 
 test('com a cotação fora do ar, avisa e não salva a despesa', async ({ page }) => {
@@ -36,7 +36,7 @@ test('com a cotação fora do ar, avisa e não salva a despesa', async ({ page }
   await page.getByLabel('Valor:').fill('10');
   await page.getByRole('button', { name: 'Adicionar despesa' }).click();
   await expect(page.getByText(/Não foi possível obter a cotação/)).toBeVisible();
-  await expect(page.getByTestId('total-field')).toHaveText('0.00');
+  await expect(page.getByTestId('total-field')).toHaveText('0,00');
 });
 
 test('o GoatCounter não carrega nos testes nem em localhost', async ({ page }) => {

@@ -1,5 +1,7 @@
 # Análise — Coin Wallet
 
+> **Registro histórico, de 28/09/2026.** Descreve o projeto naquela data; o que mudou depois não está aqui. O estado de hoje está em [MVP.md](MVP.md).
+
 ## 1. Especificação
 
 Carteira de despesas multimoeda (projeto Trybe): login local, cadastro de despesas com a cotação do momento, tabela com valor convertido em reais, edição e exclusão, total no cabeçalho.

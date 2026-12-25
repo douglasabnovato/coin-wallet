@@ -30,10 +30,10 @@ describe('desfazer a exclusão', () => {
   test('"Desfazer" devolve a despesa com o mesmo id, na mesma posição, e o total volta', () => {
     const { store } = renderWithRouterAndStore(<Wallet />, '/carteira', state(expenses));
     fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Hotel' }));
-    expect(screen.getByTestId('total-field').textContent).toBe('20.00');
+    expect(screen.getByTestId('total-field').textContent).toBe('20,00');
     fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }));
     expect(store.getState().wallet.expenses).toStrictEqual(expenses);
-    expect(screen.getByTestId('total-field').textContent).toBe('80.00');
+    expect(screen.getByTestId('total-field').textContent).toBe('80,00');
     expect(aviso().textContent).toBe('');
     expect(screen.getByRole('button', { name: 'Excluir despesa Hotel' })).toHaveFocus();
   });

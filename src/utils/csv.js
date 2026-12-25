@@ -1,5 +1,5 @@
 /* Exportação das despesas em CSV para planilhas em português (separador ";" e vírgula decimal) */
-import { convertedBRL, rateDate, rateOf } from './money';
+import { RATE_PLACES, convertedBRL, rateDate, rateOf } from './money';
 
 const HEADER = ['Descrição', 'Tag', 'Método de pagamento', 'Valor', 'Moeda', 'Câmbio utilizado', 'Data da cotação', 'Valor convertido (BRL)'];
 
@@ -19,7 +19,7 @@ const decimal = (n) => String(n).replace('.', ',');
 export const expensesToCSV = (expenses) => {
   const rows = expenses.map((e) => [
     e.description, e.tag, e.method, decimal(e.value), e.currency,
-    decimal(rateOf(e).toFixed(2)), rateDate(e), decimal(convertedBRL(e)),
+    decimal(rateOf(e).toFixed(RATE_PLACES)), rateDate(e), decimal(convertedBRL(e)),
   ]);
   return [HEADER, ...rows].map((r) => r.map(cell).join(';')).join('\r\n');
 };

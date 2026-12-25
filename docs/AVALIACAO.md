@@ -1,5 +1,7 @@
 # Avaliação — Coin Wallet
 
+> **Registro histórico, de 30/10/2026.** Descreve o projeto naquela data; o que mudou depois não está aqui. O estado de hoje está em [MVP.md](MVP.md).
+
 > Data: 30/10/2026 · Base: `main` em `c14b2b5`.
 
 ## Evidências

@@ -2,7 +2,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { deleteExpense, editExpense, restoreExpense } from '../../actions';
-import { convertedBRL, rateDate, rateOf } from '../../utils/money';
+import { convertedBRL, rateDate, rateOf, RATE_PLACES, numberBR, valueBR } from '../../utils/money';
 import { nextId } from '../../reducers/wallet';
 import './index.css';
 
@@ -137,11 +137,11 @@ function Table() {
                   <td>{description}</td>
                   <td>{tag}</td>
                   <td>{method}</td>
-                  <td>{value}</td>
+                  <td>{valueBR(value)}</td>
                   <td>{name ? name.split('/')[0] : currency}</td>
-                  <td>{rateOf(expense).toFixed(2)}</td>
+                  <td>{numberBR(rateOf(expense), RATE_PLACES)}</td>
                   <td>{rateDate(expense)}</td>
-                  <td>{convertedBRL(expense)}</td>
+                  <td>{numberBR(convertedBRL(expense))}</td>
                   <td>Real</td>
                   <td>
                     <button type="button" id={ `editar-${id}` } data-testid="edit-btn" onClick={ () => dispatch(editExpense(id)) } aria-label={ `Editar despesa ${description || value}` }>

@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { fetchNewExpense, saveEditedExpense, cancelEdit } from '../../actions';
 import { EVENTO_DESPESA, registrarEvento } from '../../utils/medicao';
+import { parseBR } from '../../utils/money';
 import './index.css';
 
 const METHODS = ['Dinheiro', 'Cartão de crédito', 'Cartão de débito'];
@@ -24,7 +25,7 @@ function WalletForm() {
     if (!editor) return;
     const exp = expenses.find((e) => e.id === idToEdit);
     if (exp) {
-      setValue(exp.value);
+      setValue(String(exp.value).replace('.', ','));
       setDescription(exp.description);
       setCurrency(exp.currency);
       setMethod(exp.method);
@@ -59,13 +60,13 @@ function WalletForm() {
   /* Valida e envia */
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const n = Number(String(value).replace(',', '.'));
-    if (!(n > 0)) {
+    const amount = parseBR(value);
+    if (!(Number(amount) > 0)) {
       setFormError('Informe um valor maior que zero.');
       return;
     }
     setFormError('');
-    const data = { value: String(value).replace(',', '.'), description: description.trim(), currency, method, tag };
+    const data = { value: amount, description: description.trim(), currency, method, tag };
     if (editor) {
       dispatch(saveEditedExpense(data));
     } else {
@@ -85,7 +86,7 @@ function WalletForm() {
     <form onSubmit={ handleSubmit } className={ `wallet-form${editor ? ' editing' : ''}` } noValidate>
       <label htmlFor="value-input">
         Valor:
-        <input ref={ valueInput } type="number" id="value-input" data-testid="value-input" min="0" step="0.01" inputMode="decimal" value={ value } onChange={ (e) => setValue(e.target.value) } />
+        <input ref={ valueInput } type="text" id="value-input" data-testid="value-input" autoComplete="off" inputMode="decimal" value={ value } onChange={ (e) => setValue(e.target.value) } />
       </label>
       <label htmlFor="description-input">
         Descrição:
