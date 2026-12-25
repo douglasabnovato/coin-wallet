@@ -1,5 +1,5 @@
 /* Medição: só no site publicado, com o código do portfólio e sem dado pessoal */
-import { deveMedir, GOATCOUNTER_URL, iniciarMedicao, registrarEvento } from '../utils/medicao';
+import { deveMedir, GOATCOUNTER_URL, iniciarMedicao, registrarEvento, registrarRota } from '../utils/medicao';
 
 const publicado = { producao: true, hostname: 'coin-wallet-app.netlify.app', automatizado: false };
 
@@ -25,11 +25,19 @@ describe('medição com GoatCounter', () => {
     expect(document.querySelector('script[data-goatcounter]')).toBeNull();
   });
 
-  it('o evento leva só o nome e não quebra sem o contador', () => {
+  it('a rota leva o nome do projeto, para não somar com os outros sites da conta', () => {
+    const count = vi.fn();
+    window.goatcounter = { count };
+    registrarRota('/');
+    registrarRota('/carteira');
+    expect(count.mock.calls).toEqual([[{ path: '/coin-wallet/' }], [{ path: '/coin-wallet/carteira' }]]);
+  });
+
+  it('o evento leva só o projeto e o nome e não quebra sem o contador', () => {
     expect(() => registrarEvento('despesa-registrada')).not.toThrow();
     const count = vi.fn();
     window.goatcounter = { count };
     registrarEvento('despesa-registrada');
-    expect(count).toHaveBeenCalledWith({ path: 'despesa-registrada', title: 'despesa-registrada', event: true });
+    expect(count).toHaveBeenCalledWith({ path: 'coin-wallet/despesa-registrada', title: 'coin-wallet/despesa-registrada', event: true });
   });
 });

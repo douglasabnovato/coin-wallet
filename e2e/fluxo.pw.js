@@ -68,7 +68,7 @@ test('no site publicado, registrar uma despesa conta o evento sem dado pessoal',
   await page.getByRole('button', { name: 'Adicionar despesa' }).click();
   await expect(page.getByRole('cell', { name: 'Café', exact: true })).toBeVisible();
   const contagens = await page.evaluate(() => window.contagens);
-  expect(contagens).toContainEqual({ path: 'despesa-registrada', title: 'despesa-registrada', event: true });
-  expect(contagens).toContainEqual({ path: '/carteira' });
+  expect(contagens).toContainEqual({ path: 'coin-wallet/despesa-registrada', title: 'coin-wallet/despesa-registrada', event: true });
+  expect(contagens).toContainEqual({ path: '/coin-wallet/carteira' });
   expect(JSON.stringify(contagens)).not.toMatch(/example\.com|Café|10/);
 });
