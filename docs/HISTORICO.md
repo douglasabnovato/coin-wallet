@@ -22,7 +22,7 @@ O projeto nasceu de um teste técnico da Trybe. Aqui estão as entregas por cicl
 ## Versão 2.0 (revisão de qualidade)
 
 - Build com **Vite 8** e testes com **Vitest** (o CRA 3 com `--openssl-legacy-provider` não roda no Node 20)
-- **28/28** requisitos do avaliador passando (antes 27/28) + 5 testes novos
+- **28/28** requisitos do avaliador passando (antes 27/28) + 5 testes novos. Desde 25/12/2026 a tela usa o formato brasileiro ("12,50"), e os testes do enunciado, que esperavam "0.00", foram adaptados
 - Despesas e e-mail salvos no navegador (antes tudo sumia ao recarregar)
 - Id da despesa não se repete depois de excluir (antes a edição podia alterar a linha errada)
 - Mensagem na tela quando a API de cotações falha; valor zero ou vazio não é aceito

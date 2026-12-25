@@ -17,7 +17,7 @@ describe('foco na edição de uma despesa', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Editar despesa Hotel' }));
     const valor = screen.getByLabelText('Valor:');
     expect(valor).toHaveFocus();
-    expect(valor).toHaveValue(10);
+    expect(valor).toHaveValue('10');
     fireEvent.change(valor, { target: { value: '20' } });
     fireEvent.click(screen.getByRole('button', { name: 'Editar despesa' }));
     expect(screen.getByTestId('total-field').textContent).toBe('125,00');
@@ -33,7 +33,7 @@ describe('foco na edição de uma despesa', () => {
     fireEvent.change(screen.getByLabelText('Valor:'), { target: { value: '99' } });
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar edição' }));
     expect(store.getState().wallet.expenses).toStrictEqual(expenses);
-    expect(screen.getByLabelText('Valor:')).toHaveValue(null);
+    expect(screen.getByLabelText('Valor:')).toHaveValue('');
     expect(screen.getByLabelText('Descrição:')).toHaveValue('');
     expect(screen.getByLabelText('Método de pagamento:')).toHaveValue('Dinheiro');
     expect(screen.getByLabelText('Tag:')).toHaveValue('Alimentação');

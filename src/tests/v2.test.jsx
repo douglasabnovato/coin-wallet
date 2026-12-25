@@ -7,7 +7,7 @@ import Wallet from '../pages/Wallet';
 import walletReducer, { nextId } from '../reducers/wallet';
 import { addExpense, deleteExpense } from '../actions';
 import { loadState, saveState } from '../store/persist';
-import { RATE_PLACES, convertedBRL, numberBR, rateDate, rateOf, totalBRL, valueBR } from '../utils/money';
+import { RATE_PLACES, convertedBRL, numberBR, parseBR, rateDate, rateOf, totalBRL, valueBR } from '../utils/money';
 import { renderWithRouterAndStore } from './testConfig';
 
 afterEach(() => { vi.restoreAllMocks(); localStorage.clear(); });
@@ -31,7 +31,7 @@ describe('regras da carteira', () => {
   test('números na tela: vírgula, milhar e as casas que a pessoa digitou', () => {
     expect(numberBR('677.96')).toBe('677,96');
     expect(numberBR(1234.5)).toBe('1.234,50');
-    expect(valueBR('12.5')).toBe('12,5');
+    expect(valueBR('12.5')).toBe('12,50');
     expect(valueBR('0.00012345')).toBe('0,00012345');
   });
 
@@ -81,6 +81,22 @@ describe('falhas de rede', () => {
     expect((await screen.findByRole('alert')).textContent).toMatch(/cotação/);
     expect(store.getState().wallet.expenses).toHaveLength(0);
     expect(screen.getByLabelText(/valor/i).value).toBe('10');
+  });
+
+  test('o campo Valor lê vírgula, milhar e ponto, e recusa o que não é número', () => {
+    const casos = { '12,50': '12.50', '12.50': '12.50', '1.234,56': '1234.56', '1.234': '1234', '0.123': '0.123', '0,00012345': '0.00012345', ' 10 ': '10', '10,': '10' };
+    Object.entries(casos).forEach(([digitado, lido]) => expect(parseBR(digitado), digitado).toBe(lido));
+    ['', 'abc', '-5', '1,2,3', '1e3', '12.50,1'].forEach((ruim) => expect(parseBR(ruim), ruim).toBe(''));
+  });
+
+  test('digitar "12,50" registra 12.50 e a tabela mostra "12,50"', async () => {
+    vi.spyOn(global, 'fetch').mockResolvedValue({ ok: true, json: async () => mockData });
+    const { store } = renderWithRouterAndStore(<Wallet />, '/carteira');
+    await screen.findByRole('option', { name: 'CAD' });
+    userEvent.type(screen.getByLabelText(/valor/i), '12,50');
+    fireEvent.click(screen.getByRole('button', { name: /adicionar despesa/i }));
+    expect(await screen.findByRole('cell', { name: '12,50' })).toBeInTheDocument();
+    expect(store.getState().wallet.expenses[0].value).toBe('12.50');
   });
 
   test('valor vazio ou zero não chama a API', async () => {
