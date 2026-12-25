@@ -6,7 +6,7 @@ Uma solução intuitiva para gestão de despesas pessoais com suporte a múltipl
 
 ## Estado e próximos passos (ciclo de 18/11/2026, conferido em 09/12/2026)
 
-Site publicado: [coin-wallet-app.netlify.app](https://coin-wallet-app.netlify.app/) (HTTP 200 em 09/12/2026). Vitrine (N2): 10 de 12 critérios atendidos, **Finalizado: não** (09/12/2026). Abertos: a segurança (o alerta nº 10 do Dependabot, `cross-spawn` de desenvolvimento, alto, aberto desde 06/12/2026, sem decisão) e a conta do GoatCounter (#24, com o responsável). A `main` exige os jobs `verificar` e `e2e` verdes.
+Site publicado: [coin-wallet-app.netlify.app](https://coin-wallet-app.netlify.app/) (HTTP 200 em 09/12/2026). Vitrine (N2): 10 de 12 critérios atendidos, **Finalizado: não** (09/12/2026). Abertos: a segurança (em 25/12/2026, 2 alertas do Dependabot sem decisão, o nº 10 e o nº 12, ambos do `cross-spawn`, altos e de desenvolvimento) e a conta do GoatCounter (#24, com o responsável). A `main` exige os jobs `verificar` e `e2e` verdes.
 
 Em 16/11/2026 a contagem foi revista contra a régua: o 11 de 12 anterior era 9 de 12 (acessibilidade sem teste de navegador e segurança com o Dependabot desligado). Detalhes em [docs/MVP.md](docs/MVP.md).
 
@@ -27,7 +27,7 @@ Em 16/11/2026 a contagem foi revista contra a régua: o 11 de 12 anterior era 9 
 **O que queremos fazer**
 
 Próximos passos (rótulo `proximo-passo`, regra de 18/11/2026):
-- Decidir o alerta nº 10 do Dependabot (`cross-spawn`): atualizar para a 7.1.0 ou registrar numa ADR (responsável).
+- Decidir os alertas nº 10 e nº 12 do Dependabot (`cross-spawn`): atualizar para a 7.1.1 ou registrar numa ADR (responsável).
 - [#46](https://github.com/douglasabnovato/coin-wallet/issues/46) Atualizar as dependências de versão maior.
 - [#47](https://github.com/douglasabnovato/coin-wallet/issues/47) Consertar o lint de CSS e rodar no CI.
 
@@ -314,6 +314,8 @@ npm test
 # Requisitos do projeto
 
 ## Lista de requisitos
+
+> Enunciado do desafio original. Os GIFs mostram o modelo do curso, com a marca Trybe, e não a tela do Coin Wallet de hoje.
 
 ### Página de Login
 
@@ -731,7 +733,7 @@ Crie uma página para que a pessoa usuária se identifique, com email e senha. E
 - Página de Login
 
 <p align="center" style="display: flex; align-items: flex-start; justify-content: center;">
-  <img alt="versão 1 do projeto" title="#receita" src="./.github/telas/tela-1.jpg">
+  <img alt="Tela de login do Coin Wallet, com os campos de e-mail e senha e o botão Entrar" src="./.github/telas/tela-login-2026-12-25.png" width="500">
 </p>
 
 Feito com ❤️ por Douglas A B Novato. 👋🏽 [Entre em contato!](https://www.linkedin.com/in/douglasabnovato/)
@@ -938,6 +940,8 @@ Se quiser seguir de forma ainda mais tranquila, recomendo fazer na ordem:
 Este relatório consolida o panorama completo da suíte de testes da aplicação, detalhando o status inicial, as intervenções realizadas e a conclusão do ciclo de validação.
 
 ---
+
+> **Registro histórico, do desafio original.** Hoje são 66 testes (Vitest) e 10 no navegador (Playwright).
 
 ## 1. Visão Geral da Execução
 
