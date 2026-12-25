@@ -16,6 +16,16 @@ const mockedExchange = jest.spyOn(global, 'fetch').mockImplementation(() => apiR
 
 afterEach(() => jest.clearAllMocks());
 
+/* Alguns testes do desafio terminam antes de a lista de moedas chegar, e o React avisa que o WalletForm mudou fora do act().
+   É esperado só aqui: este filtro cala esse aviso, e qualquer outro erro continua aparecendo. */
+const consoleError = console.error;
+beforeAll(() => {
+  jest.spyOn(console, 'error').mockImplementation((message, ...rest) => {
+    if (String(message).includes('not wrapped in act(') && rest[0] === 'WalletForm') return;
+    consoleError(message, ...rest);
+  });
+});
+
 describe('4 - Crie uma página para sua carteira com as seguintes características:', () => {
   test('A rota para esta página deve ser \'/carteira\'', () => {
     const { history } = renderWithRouterAndStore(<App />);
