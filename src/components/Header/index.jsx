@@ -2,7 +2,7 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
-import { totalBRL } from '../../utils/money';
+import { numberBR, totalBRL } from '../../utils/money';
 import './index.css';
 
 function Header() {
@@ -18,7 +18,7 @@ function Header() {
         <span data-testid="email-field">Email: {email || 'não informado'}</span>
         <div className="expenses-container" aria-live="polite">
           <span>Despesa Total: R$ </span>
-          <span data-testid="total-field">{totalBRL(expenses)}</span>
+          <span data-testid="total-field">{numberBR(totalBRL(expenses))}</span>
           <span data-testid="header-currency-field"> BRL</span>
         </div>
         <Link to="/" className="header-exit">Sair</Link>

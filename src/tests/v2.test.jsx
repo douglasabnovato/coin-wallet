@@ -7,7 +7,7 @@ import Wallet from '../pages/Wallet';
 import walletReducer, { nextId } from '../reducers/wallet';
 import { addExpense, deleteExpense } from '../actions';
 import { loadState, saveState } from '../store/persist';
-import { rateDate, totalBRL } from '../utils/money';
+import { RATE_PLACES, convertedBRL, numberBR, rateDate, rateOf, totalBRL, valueBR } from '../utils/money';
 import { renderWithRouterAndStore } from './testConfig';
 
 afterEach(() => { vi.restoreAllMocks(); localStorage.clear(); });
@@ -26,6 +26,20 @@ describe('regras da carteira', () => {
   test('total em centavos evita erro de ponto flutuante', () => {
     const rates = { USD: { ask: '0.1' } };
     expect(totalBRL([{ value: '0.1', currency: 'USD', exchangeRates: rates }, { value: '0.2', currency: 'USD', exchangeRates: rates }])).toBe('0.03');
+  });
+
+  test('números na tela: vírgula, milhar e as casas que a pessoa digitou', () => {
+    expect(numberBR('677.96')).toBe('677,96');
+    expect(numberBR(1234.5)).toBe('1.234,50');
+    expect(valueBR('12.5')).toBe('12,5');
+    expect(valueBR('0.00012345')).toBe('0,00012345');
+  });
+
+  test('valor x câmbio mostrado dá o valor convertido (com 2 casas, 120 x 5,65 dava 678,00)', () => {
+    const e = { value: '120', currency: 'USD', exchangeRates: { USD: { ask: '5.6497' } } };
+    const shown = Number(rateOf(e).toFixed(RATE_PLACES));
+    expect((120 * shown).toFixed(2)).toBe(convertedBRL(e));
+    expect(numberBR(convertedBRL(e))).toBe('677,96');
   });
 
   test('persistência guarda e-mail e despesas e ignora dado corrompido', () => {

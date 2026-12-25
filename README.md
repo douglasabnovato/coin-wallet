@@ -34,7 +34,7 @@ O `npm run dev` ocupa a janela. Para os próximos comandos, abra outra.
 
 ```bash
 npm run lint      # ESLint 9
-npm test          # 66 testes (Vitest)
+npm test          # 68 testes (Vitest)
 npm run build     # gera a pasta build/
 ```
 

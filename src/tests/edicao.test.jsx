@@ -20,7 +20,7 @@ describe('foco na edição de uma despesa', () => {
     expect(valor).toHaveValue(10);
     fireEvent.change(valor, { target: { value: '20' } });
     fireEvent.click(screen.getByRole('button', { name: 'Editar despesa' }));
-    expect(screen.getByTestId('total-field').textContent).toBe('125.00');
+    expect(screen.getByTestId('total-field').textContent).toBe('125,00');
     expect(screen.getByRole('button', { name: 'Editar despesa Hotel' })).toHaveFocus();
   });
 

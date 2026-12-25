@@ -224,7 +224,7 @@ describe('8 - Desenvolva a opção de `Adicionar despesa` na sua tabela de gasto
     expect(store.getState().wallet.expenses).toStrictEqual(expectedStateExpense2);
 
     const totalField = screen.getByTestId('total-field');
-    expect(totalField).toContainHTML('187.12');
+    expect(totalField).toContainHTML('187,12');
   });
 });
 
@@ -261,8 +261,8 @@ describe('9 - Desenvolva uma tabela com os gastos contendo as seguintes caracter
     expect(screen.getAllByRole('cell', { name: 'Cartão de crédito' })[0]).toBeInTheDocument();
     expect(screen.getAllByRole('cell', { name: '10' })[0]).toBeInTheDocument();
     expect(screen.getAllByRole('cell', { name: 'Dólar Comercial' })[0]).toBeInTheDocument();
-    expect(screen.getAllByRole('cell', { name: '5.58' })[0]).toBeInTheDocument();
-    expect(screen.getAllByRole('cell', { name: '55.75' })[0]).toBeInTheDocument();
+    expect(screen.getAllByRole('cell', { name: '5,5750' })[0]).toBeInTheDocument();
+    expect(screen.getAllByRole('cell', { name: '55,75' })[0]).toBeInTheDocument();
     expect(screen.getAllByRole('cell', { name: 'Real' })[0]).toBeInTheDocument();
 
     expect(screen.getAllByRole('cell', { name: 'Vinte euros' })[0]).toBeInTheDocument();
@@ -270,8 +270,8 @@ describe('9 - Desenvolva uma tabela com os gastos contendo as seguintes caracter
     expect(screen.getAllByRole('cell', { name: 'Dinheiro' })[0]).toBeInTheDocument();
     expect(screen.getAllByRole('cell', { name: '20' })[0]).toBeInTheDocument();
     expect(screen.getAllByRole('cell', { name: 'Euro' })[0]).toBeInTheDocument();
-    expect(screen.getAllByRole('cell', { name: '6.57' })[0]).toBeInTheDocument();
-    expect(screen.getAllByRole('cell', { name: '131.37' })[0]).toBeInTheDocument();
+    expect(screen.getAllByRole('cell', { name: '6,5685' })[0]).toBeInTheDocument();
+    expect(screen.getAllByRole('cell', { name: '131,37' })[0]).toBeInTheDocument();
     expect(screen.getAllByRole('cell', { name: 'Real' })[1]).toBeInTheDocument();
   });
 });
@@ -294,8 +294,8 @@ describe('10 - Crie um botão para deletar uma despesa da tabela contendo as seg
     expect(screen.getByRole('cell', { name: 'Dinheiro' })).toBeInTheDocument();
     expect(screen.getByRole('cell', { name: '20' })).toBeInTheDocument();
     expect(screen.getByRole('cell', { name: 'Euro' })).toBeInTheDocument();
-    expect(screen.getByRole('cell', { name: '6.57' })).toBeInTheDocument();
-    expect(screen.getByRole('cell', { name: '131.37' })).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: '6,5685' })).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: '131,37' })).toBeInTheDocument();
     expect(screen.getByRole('cell', { name: 'Real' })).toBeInTheDocument();
     const newExpenses = [
       {
@@ -333,6 +333,6 @@ describe('10 - Crie um botão para deletar uma despesa da tabela contendo as seg
     expect(store.getState().wallet.expenses).toStrictEqual(newExpenses);
 
     const totalField = screen.getByTestId('total-field');
-    expect(totalField).toContainHTML('131.37');
+    expect(totalField).toContainHTML('131,37');
   });
 });

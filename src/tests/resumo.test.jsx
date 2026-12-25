@@ -41,7 +41,7 @@ describe('resumo por categoria', () => {
     const items = within(region).getAllByTestId('summary-item');
     expect(items).toHaveLength(2);
     expect(items[0].textContent).toContain('Trabalho');
-    expect(items[0].textContent).toContain('R$ 60.00 (75%)');
+    expect(items[0].textContent).toContain('R$ 60,00 (75%)');
   });
 
   test('excluir uma despesa atualiza o resumo', () => {
@@ -49,7 +49,7 @@ describe('resumo por categoria', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Excluir despesa Hotel' }));
     const items = screen.getAllByTestId('summary-item');
     expect(items).toHaveLength(1);
-    expect(items[0].textContent).toContain('R$ 20.00 (100%)');
+    expect(items[0].textContent).toContain('R$ 20,00 (100%)');
   });
 });
 
@@ -71,8 +71,8 @@ describe('exportação em CSV', () => {
     const lines = expensesToCSV(expenses).split('\r\n');
     expect(lines).toHaveLength(4);
     expect(lines[0]).toBe('Descrição;Tag;Método de pagamento;Valor;Moeda;Câmbio utilizado;Data da cotação;Valor convertido (BRL)');
-    expect(lines[1]).toBe('Café;Lazer;Dinheiro;1;USD;5,00;30/10/2026 19:00;5,00');
-    expect(lines[2]).toBe('Hotel;Trabalho;Cartão de crédito;10;EUR;6,00;Não informada;60,00');
+    expect(lines[1]).toBe('Café;Lazer;Dinheiro;1;USD;5,0000;30/10/2026 19:00;5,00');
+    expect(lines[2]).toBe('Hotel;Trabalho;Cartão de crédito;10;EUR;6,0000;Não informada;60,00');
   });
 
   test('descrição que parece fórmula vira texto (CSV Injection)', () => {
@@ -95,7 +95,7 @@ describe('exportação em CSV', () => {
     const read = (as) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r[as](created[0]); });
     expect([...new Uint8Array(await read('readAsArrayBuffer')).slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
     const text = await read('readAsText');
-    expect(text).toContain('Cinema;Lazer;Dinheiro;3;USD;5,00;30/10/2026 19:00;15,00');
+    expect(text).toContain('Cinema;Lazer;Dinheiro;3;USD;5,0000;30/10/2026 19:00;15,00');
   });
 });
 /* Fim de resumo.test.jsx */

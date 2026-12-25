@@ -1,6 +1,7 @@
 /* Resumo por categoria e exportação em CSV; só aparece com despesa cadastrada */
 import React from 'react';
 import { useSelector } from 'react-redux';
+import { numberBR } from '../../utils/money';
 import { totalsByTag } from '../../utils/summary';
 import { downloadCSV } from '../../utils/csv';
 import './index.css';
@@ -23,7 +24,7 @@ function Summary() {
           <li key={ tag } data-testid="summary-item">
             <span className="summary-tag">{tag}</span>
             <span className="summary-bar" aria-hidden="true"><span style={ { width: `${percent}%` } } /></span>
-            <span className="summary-value">{`R$ ${total} (${percent}%)`}</span>
+            <span className="summary-value">{`R$ ${numberBR(total)} (${percent}%)`}</span>
           </li>
         ))}
       </ul>

@@ -12,6 +12,15 @@ export const totalBRL = (expenses) => (expenses.reduce((acc, e) => acc + convert
 /* Valor já convertido formatado com duas casas */
 export const convertedBRL = (expense) => (convertedCents(expense) / 100).toFixed(2);
 
+/* Número como se lê em português: 677.96 vira "677,96" e 1234.5 vira "1.234,50" */
+export const numberBR = (n, places = 2) => Number(n).toLocaleString('pt-BR', { minimumFractionDigits: places, maximumFractionDigits: places });
+
+/* Valor digitado pela pessoa: mantém as casas que ela usou */
+export const valueBR = (n) => Number(n).toLocaleString('pt-BR', { maximumFractionDigits: 20 });
+
+/* Cotação com 4 casas: com 2, a conta de quem confere (valor x câmbio) não fecha com o valor convertido */
+export const RATE_PLACES = 4;
+
 /* Data e hora da cotação, como a API informou (AAAA-MM-DD HH:MM:SS), em dd/mm/aaaa hh:mm */
 export const rateDate = (expense) => {
   const match = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/.exec(expense.exchangeRates?.[expense.currency]?.create_date || '');
