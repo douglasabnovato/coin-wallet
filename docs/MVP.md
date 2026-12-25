@@ -39,7 +39,7 @@
 | 11 | Testes dos fluxos críticos | Testes no CI, sem `skipped` | Atende: ESLint 9 (`npm run lint`), 66 testes Vitest no job `verificar` e 10 testes Playwright no job `e2e`, sem `skip` (na `main` desde 07/12/2026, PR #53) | No CI, [run 47722388395](https://github.com/douglasabnovato/coin-wallet/actions/runs/47722388395) (PR #53, 06/12/2026, 21h26 de Brasília): 66 e 10, verdes; o mesmo na `main`, run 47833205543 (07/12/2026, 10h40). `npm run lint`, `npm test` e `npm run test:e2e`, 18/11/2026: lint sem erros, 58 e 9 testes, 0 falhas, 0 pulados (#30, #39); jobs `verificar` (com o lint) e `e2e` verdes no run 44398423640 do PR #48. Em 16/11/2026: 56 e 8. Jobs `verificar` e `e2e` verdes no run 43799383630 da `main` e no run 43828688307 do PR #41 |
 | 12 | Documentação honesta | README com comandos conferidos contra o `package.json` | Atende: README, este documento e `PLANO-DE-ACAO.md` conferidos contra o `package.json` e contra a saída dos testes em 18/11/2026 | Scripts `dev`, `build`, `test`, `test:e2e` e `lint` no `package.json`; link publicado: `curl`, 18/11/2026: 200 em `/` e `/carteira` |
 
-**Endereço oficial:** https://coin-wallet-app.netlify.app/. Conferido em 18/11/2026: responde 200 em `/` e `/carteira` e serve `index-spldz23U.js`, o mesmo do build da `main`. O GitHub Pages não está ligado (`gh api repos/douglasabnovato/coin-wallet/pages`: 404; o endereço do Pages responde 404): #26.
+**Endereço oficial:** https://coin-wallet-app.netlify.app/. Conferido em 18/11/2026: responde 200 em `/` e `/carteira` e serve `index-spldz23U.js`, o mesmo do build da `main`. O GitHub Pages não está ligado (`gh api repos/douglasabnovato/coin-wallet/pages`: 404; o endereço do Pages responde 404). Confirmado pelo responsável em 25/12/2026 (#26).
 
 ## Histórico
 

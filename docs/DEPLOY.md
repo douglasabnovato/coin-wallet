@@ -12,7 +12,7 @@
   1. Abrir https://app.netlify.com, entrar no site `coin-wallet-app`.
   2. **Site configuration → Build & deploy → Continuous deployment**: conferir que o repositório é `douglasabnovato/coin-wallet` e a branch de produção é `main`.
   3. **Build settings**: com o `netlify.toml`, os campos "Build command" e "Publish directory" da tela são substituídos pelo arquivo; conferir que o primeiro deploy depois do merge ficou "Published".
-  4. Se o deploy falhar, abrir **Deploys → (o deploy) → Deploy log** e copiar o erro na #26.
+  4. Se o deploy falhar, abrir **Deploys → (o deploy) → Deploy log** e abrir uma issue com o erro.
 - Publicar só depois do CI: a `main` só recebe PR com os jobs `verificar` e `e2e` verdes (ruleset `principal-protegida`, conferido em 16/11/2026).
 - Depois de cada merge na `main`, conferir que o site mudou: `curl -s https://coin-wallet-app.netlify.app/ | grep -oE 'assets/index-[^"]+\.js'` deve mostrar o mesmo nome do `build/assets/` gerado na `main`.
 - Conferir o cache e os cabeçalhos depois de publicar (Git Bash). Esperado: as 3 linhas de segurança e `max-age=31536000, immutable`.
@@ -25,4 +25,4 @@
   curl -sI "https://coin-wallet-app.netlify.app/$(curl -s https://coin-wallet-app.netlify.app/ | grep -oE 'assets/[^"]+\.js')" | grep -i cache-control
   ```
 
-O `vite.config.js` ainda aceita `VITE_BASE` e gera o `404.html`, do plano para o GitHub Pages. Eles saem quando o responsável confirmar a Netlify na #26. O plano antigo está em [HISTORICO-PAGES.md](HISTORICO-PAGES.md).
+A Netlify é o endereço oficial, por decisão do responsável em 25/12/2026 (#26). O caminho para o GitHub Pages (`VITE_BASE` e `404.html`) saiu do `vite.config.js`. O plano antigo está em [HISTORICO-PAGES.md](HISTORICO-PAGES.md).
