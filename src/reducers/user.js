@@ -1,4 +1,4 @@
-import { SAVE_EMAIL } from '../actions';
+import { LEAVE_EXAMPLE, OPEN_EXAMPLE, SAVE_EMAIL } from '../actions';
 
 const INITIAL_STATE = {
   email: '',
@@ -11,6 +11,10 @@ const user = (state = INITIAL_STATE, action) => {
       ...state,
       email: action.email,
     };
+  case OPEN_EXAMPLE:
+    return { email: '', example: true };
+  case LEAVE_EXAMPLE:
+    return INITIAL_STATE;
   default:
     return state;
   }

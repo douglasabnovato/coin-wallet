@@ -9,10 +9,19 @@ export const EDIT_EXPENSE = 'EDIT_EXPENSE';
 export const CANCEL_EDIT = 'CANCEL_EDIT';
 export const SAVE_EDITED_EXPENSE = 'SAVE_EDITED_EXPENSE';
 
+export const OPEN_EXAMPLE = 'OPEN_EXAMPLE';
+export const LEAVE_EXAMPLE = 'LEAVE_EXAMPLE';
+
 const API = 'https://economia.awesomeapi.com.br/json/all';
 
 /* Salva o e-mail de quem entrou */
 export const saveEmail = (email) => ({ type: SAVE_EMAIL, email });
+
+/* Abre a carteira de exemplo: nada dela vai para o navegador (store/index.js) */
+export const openExample = (expenses) => ({ type: OPEN_EXAMPLE, expenses });
+
+/* Sai do exemplo com as despesas de verdade que estavam guardadas */
+export const leaveExample = (expenses = []) => ({ type: LEAVE_EXAMPLE, expenses });
 
 /* Lista de moedas recebida */
 export const getCurrenciesSuccess = (currencies) => ({ type: GET_CURRENCIES_SUCCESS, currencies });

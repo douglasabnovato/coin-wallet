@@ -19,6 +19,7 @@ function WalletForm() {
   const [busy, setBusy] = useState(false);
 
   const { currencies, editor, idToEdit, expenses, error } = useSelector((state) => state.wallet);
+  const isExample = useSelector((state) => state.user.example);
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -74,7 +75,8 @@ function WalletForm() {
       const ok = await dispatch(fetchNewExpense(data));
       setBusy(false);
       if (!ok) return;
-      registrarEvento(EVENTO_DESPESA);
+      /* Despesa inventada não entra na métrica do projeto */
+      if (!isExample) registrarEvento(EVENTO_DESPESA);
     }
     setValue('');
     setDescription('');

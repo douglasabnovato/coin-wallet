@@ -1,6 +1,7 @@
 /* Reducer da carteira: moedas, despesas, modo de edição e último erro */
 import {
   GET_CURRENCIES_SUCCESS, REQUEST_FAILED, ADD_EXPENSE, DELETE_EXPENSE, RESTORE_EXPENSE, EDIT_EXPENSE, CANCEL_EDIT, SAVE_EDITED_EXPENSE,
+  OPEN_EXAMPLE, LEAVE_EXAMPLE,
 } from '../actions';
 
 const INITIAL_STATE = {
@@ -45,6 +46,9 @@ const wallet = (state = INITIAL_STATE, action) => {
       editor: false,
       expenses: state.expenses.map((e) => (e.id === state.idToEdit ? { ...e, ...action.payload } : e)),
     };
+  case OPEN_EXAMPLE:
+  case LEAVE_EXAMPLE:
+    return { ...state, editor: false, idToEdit: 0, expenses: action.expenses };
   default:
     return state;
   }

@@ -20,8 +20,8 @@ body {
 .form-status { color: #4a5568; width: 100%; margin-top: 8px; }
 /* Fundo branco: sobre o gradiente escuro do body, o cinza ficava sem contraste */
 .table-empty { color: #4a5568; padding: 24px; text-align: center; background: #ffffff; border-radius: 8px; max-width: 1200px; margin: 20px auto; }
-.login-title { text-align: center; margin-bottom: 16px; color: #1a202c; }
-.login-note { text-align: center; color: #4a5568; font-size: 13px; margin-top: 12px; }
+.example-note { margin-bottom: 20px; padding: 14px 18px; background: #fef3c7; color: #78350f; border-radius: 8px; line-height: 1.5; }
+.example-note a { color: inherit; font-weight: 700; }
 .not-found { max-width: 480px; margin: 80px auto; padding: 0 16px; }
 button.secondary { background: #e2e8f0; color: #1a202c; }
 button.danger { color: #b91c1c; }
