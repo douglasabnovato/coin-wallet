@@ -34,7 +34,7 @@ O `npm run dev` ocupa a janela. Para os próximos comandos, abra outra.
 
 ```bash
 npm run lint      # ESLint 9
-npm test          # 70 testes (Vitest)
+npm test          # 78 testes (Vitest)
 npm run build     # gera a pasta build/
 ```
 
@@ -42,7 +42,7 @@ Testes no navegador, sobre o build:
 
 ```bash
 npx playwright install chromium   # só na primeira vez; baixa o navegador
-npm run test:e2e                  # 13 testes (Playwright), com axe
+npm run test:e2e                  # 16 testes (Playwright), com axe
 ```
 
 ## Feito com
