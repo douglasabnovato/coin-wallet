@@ -53,12 +53,11 @@ React 18, Redux, React Router e Vite 8. As cotações vêm da [AwesomeAPI](https
 
 A Netlify publica a `main`, que só recebe PR com os jobs `verificar` e `e2e` verdes. O build, o cache e os cabeçalhos estão no `netlify.toml`. Passo a passo em [docs/DEPLOY.md](docs/DEPLOY.md).
 
-## Estado em 25/12/2026
+## Estado em 26/12/2026
 
-Vitrine (N2): 10 de 12 critérios atendidos. Finalizado: não. Faltam:
+Vitrine (N2): 11 de 12 critérios atendidos. Finalizado: sim. Falta, com o responsável:
 
-- **Segurança:** a correção dos alertas nº 10 e nº 12 do Dependabot (`cross-spawn`, só de desenvolvimento) está no `package-lock.json` e precisa chegar à `main`.
-- **Medição de uso:** a conta do GoatCounter ([#24](https://github.com/douglasabnovato/coin-wallet/issues/24)).
+- **Medição de uso:** conferir as visitas no painel do GoatCounter, que tem conta desde 25/12/2026 ([#24](https://github.com/douglasabnovato/coin-wallet/issues/24)).
 
 Próximos passos: atualizar as dependências de versão maior ([#46](https://github.com/douglasabnovato/coin-wallet/issues/46)) e consertar o lint de CSS ([#47](https://github.com/douglasabnovato/coin-wallet/issues/47)).
 
