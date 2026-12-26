@@ -18,7 +18,7 @@ function WalletForm() {
   const [formError, setFormError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  const { currencies, editor, idToEdit, expenses, error } = useSelector((state) => state.wallet);
+  const { currencies, editor, idToEdit, expenses, currenciesError, expenseError } = useSelector((state) => state.wallet);
   const isExample = useSelector((state) => state.user.example);
   const dispatch = useDispatch();
 
@@ -82,6 +82,7 @@ function WalletForm() {
     setDescription('');
   };
 
+  const message = formError || expenseError || currenciesError;
   const options = currencies.length ? currencies : [currency];
 
   return (
@@ -114,8 +115,8 @@ function WalletForm() {
       </label>
       <button type="submit" disabled={ busy }>{editor ? 'Editar despesa' : 'Adicionar despesa'}</button>
       {editor && <button type="button" className="secondary" onClick={ handleCancel }>Cancelar edição</button>}
-      {(formError || error) && <p className="form-error" role="alert">{formError || error}</p>}
-      {!currencies.length && !error && <p className="form-status" role="status">Carregando moedas…</p>}
+      {message && <p className="form-error" role="alert">{message}</p>}
+      {!currencies.length && !currenciesError && <p className="form-status" role="status">Carregando moedas…</p>}
     </form>
   );
 }

@@ -58,12 +58,35 @@ test('a entrada explica o projeto, e o exemplo abre sem e-mail e não toca nas d
 
 test('com a cotação fora do ar, avisa e não salva a despesa', async ({ page }) => {
   await entrar(page);
+  /* Espera a lista de moedas: antes, ela podia chegar durante a troca da resposta e o teste oscilava */
+  await expect(page.getByRole('option', { name: 'EUR' })).toBeAttached();
   await page.unroute('https://economia.awesomeapi.com.br/**');
   await page.route('https://economia.awesomeapi.com.br/**', (r) => r.fulfill({ status: 503, body: '' }));
   await page.getByLabel('Valor:').fill('10');
   await page.getByRole('button', { name: 'Adicionar despesa' }).click();
   await expect(page.getByText(/Não foi possível obter a cotação/)).toBeVisible();
   await expect(page.getByTestId('total-field')).toHaveText('0,00');
+});
+
+test('a lista de moedas que chega depois não apaga o aviso de cotação fora do ar', async ({ page }) => {
+  let entregarMoedas;
+  const espera = new Promise((resolve) => { entregarMoedas = resolve; });
+  let pedidos = 0;
+  await page.unroute('https://economia.awesomeapi.com.br/**');
+  await page.route('https://economia.awesomeapi.com.br/**', async (r) => {
+    pedidos += 1;
+    if (pedidos > 1) return r.fulfill({ status: 503, body: '' });
+    await espera;
+    return r.fulfill({ json: cotacoes });
+  });
+  await entrar(page);
+  await page.getByLabel('Valor:').fill('10');
+  await page.getByRole('button', { name: 'Adicionar despesa' }).click();
+  const aviso = page.getByRole('alert');
+  await expect(aviso).toContainText('A despesa não foi salva');
+  entregarMoedas();
+  await expect(page.getByRole('option', { name: 'EUR' })).toBeAttached();
+  await expect(aviso).toContainText('A despesa não foi salva');
 });
 
 test('o GoatCounter não carrega nos testes nem em localhost', async ({ page }) => {

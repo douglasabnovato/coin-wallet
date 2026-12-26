@@ -1,7 +1,8 @@
 /* Actions da carteira: login, moedas, despesas (com cotação no momento do cadastro) e edição */
 export const SAVE_EMAIL = 'SAVE_EMAIL';
 export const GET_CURRENCIES_SUCCESS = 'GET_CURRENCIES_SUCCESS';
-export const REQUEST_FAILED = 'REQUEST_FAILED';
+export const CURRENCIES_FAILED = 'CURRENCIES_FAILED';
+export const EXPENSE_FAILED = 'EXPENSE_FAILED';
 export const ADD_EXPENSE = 'ADD_EXPENSE';
 export const DELETE_EXPENSE = 'DELETE_EXPENSE';
 export const RESTORE_EXPENSE = 'RESTORE_EXPENSE';
@@ -26,8 +27,11 @@ export const leaveExample = (expenses = []) => ({ type: LEAVE_EXAMPLE, expenses 
 /* Lista de moedas recebida */
 export const getCurrenciesSuccess = (currencies) => ({ type: GET_CURRENCIES_SUCCESS, currencies });
 
-/* Falha de rede ou da API de cotações */
-export const requestFailed = (message) => ({ type: REQUEST_FAILED, message });
+/* A lista de moedas não chegou */
+export const currenciesFailed = (message) => ({ type: CURRENCIES_FAILED, message });
+
+/* A cotação da despesa não chegou, e ela não foi salva */
+export const expenseFailed = (message) => ({ type: EXPENSE_FAILED, message });
 
 /* Busca as cotações; lança erro se a resposta não for válida */
 async function fetchRates() {
@@ -44,7 +48,7 @@ export const fetchCurrencies = () => async (dispatch) => {
     const data = await fetchRates();
     dispatch(getCurrenciesSuccess(Object.keys(data).filter((c) => c !== 'USDT')));
   } catch {
-    dispatch(requestFailed('Não foi possível carregar as moedas. Verifique sua conexão.'));
+    dispatch(currenciesFailed('Não foi possível carregar as moedas. Verifique sua conexão.'));
   }
 };
 
@@ -57,7 +61,7 @@ export const fetchNewExpense = (expenseData) => async (dispatch) => {
     dispatch(addExpense(expenseData, await fetchRates()));
     return true;
   } catch {
-    dispatch(requestFailed('Não foi possível obter a cotação. A despesa não foi salva; tente novamente.'));
+    dispatch(expenseFailed('Não foi possível obter a cotação. A despesa não foi salva; tente novamente.'));
     return false;
   }
 };
