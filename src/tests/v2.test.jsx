@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { response as mockData } from './mockData';
 import Wallet from '../pages/Wallet';
 import walletReducer, { nextId } from '../reducers/wallet';
-import { addExpense, deleteExpense, fetchCurrencies } from '../actions';
+import { addExpense, deleteExpense, fetchCurrencies, leaveExample, openExample, saveEmail } from '../actions';
 import { loadState, saveState } from '../store/persist';
 import { RATE_PLACES, convertedBRL, numberBR, parseBR, rateDate, rateOf, totalBRL, valueBR } from '../utils/money';
 import { renderWithRouterAndStore } from './testConfig';
@@ -96,6 +96,41 @@ describe('falhas de rede', () => {
     await screen.findByRole('option', { name: 'CAD' });
     expect(screen.getByRole('alert').textContent).toMatch(/A despesa não foi salva/);
     expect(store.getState().wallet.expenses).toHaveLength(0);
+  });
+
+  describe('o aviso de despesa não salva sai quando a pessoa segue adiante', () => {
+    const despesa = { id: 0, value: '1', description: 'Café', currency: 'USD', method: 'Dinheiro', tag: 'Lazer', exchangeRates: mockData };
+    const comAviso = async () => {
+      vi.spyOn(global, 'fetch')
+        .mockResolvedValueOnce({ ok: true, json: async () => mockData })
+        .mockRejectedValueOnce(new TypeError('offline'));
+      const tela = renderWithRouterAndStore(<Wallet />, '/carteira', { user: { email: 'a@a.com' }, wallet: { currencies: [], expenses: [despesa], editor: false, idToEdit: 0 } });
+      await screen.findByRole('option', { name: 'CAD' });
+      userEvent.type(screen.getByLabelText(/valor/i), '10');
+      fireEvent.click(screen.getByRole('button', { name: /adicionar despesa/i }));
+      expect((await screen.findByRole('alert')).textContent).toMatch(/A despesa não foi salva/);
+      return tela;
+    };
+
+    test('ao salvar uma edição', async () => {
+      await comAviso();
+      fireEvent.click(screen.getByRole('button', { name: /^editar/i }));
+      /* Só abrir a edição ainda não resolve: o aviso continua */
+      expect(screen.getByRole('alert')).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Editar despesa' }));
+      expect(screen.queryByRole('alert')).toBeNull();
+    });
+
+    test.each([
+      ['ao abrir o exemplo', () => openExample([despesa])],
+      ['ao sair do exemplo', () => leaveExample([despesa])],
+      ['ao entrar com e-mail', () => saveEmail('b@b.com')],
+    ])('%s', async (_, acao) => {
+      const { store } = await comAviso();
+      act(() => { store.dispatch(acao()); });
+      expect(screen.queryByRole('alert')).toBeNull();
+      expect(store.getState().wallet.currencies.length).toBeGreaterThan(0);
+    });
   });
 
   test('sem a lista de moedas, avisa, e o aviso sai quando ela chega', async () => {

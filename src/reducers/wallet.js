@@ -1,6 +1,6 @@
 /* Reducer da carteira: moedas, despesas, modo de edição e os erros da lista e da despesa */
 import {
-  GET_CURRENCIES_SUCCESS, CURRENCIES_FAILED, EXPENSE_FAILED, ADD_EXPENSE, DELETE_EXPENSE, RESTORE_EXPENSE, EDIT_EXPENSE, CANCEL_EDIT, SAVE_EDITED_EXPENSE,
+  SAVE_EMAIL, GET_CURRENCIES_SUCCESS, CURRENCIES_FAILED, EXPENSE_FAILED, ADD_EXPENSE, DELETE_EXPENSE, RESTORE_EXPENSE, EDIT_EXPENSE, CANCEL_EDIT, SAVE_EDITED_EXPENSE,
   OPEN_EXAMPLE, LEAVE_EXAMPLE,
 } from '../actions';
 
@@ -23,6 +23,9 @@ const wallet = (state = INITIAL_STATE, action) => {
     return { ...state, currenciesError: action.message };
   case EXPENSE_FAILED:
     return { ...state, expenseError: action.message };
+  /* O aviso sai quando a pessoa segue adiante: registra, salva uma edição, abre ou deixa o exemplo ou entra de novo */
+  case SAVE_EMAIL:
+    return { ...state, expenseError: undefined };
   case ADD_EXPENSE:
     return { ...state, expenseError: undefined, expenses: [...state.expenses, { id: nextId(state.expenses), ...action.payload }] };
   case DELETE_EXPENSE:
@@ -47,11 +50,12 @@ const wallet = (state = INITIAL_STATE, action) => {
     return {
       ...state,
       editor: false,
+      expenseError: undefined,
       expenses: state.expenses.map((e) => (e.id === state.idToEdit ? { ...e, ...action.payload } : e)),
     };
   case OPEN_EXAMPLE:
   case LEAVE_EXAMPLE:
-    return { ...state, editor: false, idToEdit: 0, expenses: action.expenses };
+    return { ...state, editor: false, idToEdit: 0, expenseError: undefined, expenses: action.expenses };
   default:
     return state;
   }
