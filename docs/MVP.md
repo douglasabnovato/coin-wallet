@@ -16,7 +16,7 @@
 
 ## North Star
 
-**Métrica proposta (#51, 22/12/2026):** despesas registradas por semana no site publicado. É o evento `coin-wallet/despesa-registrada` do GoatCounter, que `src/components/WalletForm/index.jsx` registra só depois de a despesa ser aceita. Uma falha na cotação não conta, e editar uma despesa também não.
+**Métrica proposta (#51, 22/12/2026):** despesas registradas por semana no site publicado. É o evento `coin-wallet/despesa-registrada` do GoatCounter, que `src/components/WalletForm/index.jsx` registra só depois de a despesa ser aceita. Uma falha na cotação não conta, e editar uma despesa também não. A carteira de exemplo não registra o evento, e a visita dela conta como `/coin-wallet/exemplo`.
 
 **Por que esta:** registrar a despesa é a tarefa principal do app. Uma visita só diz que alguém abriu a página. A métrica usa o mesmo evento do "saberemos quando" da hipótese. As visitas a `/coin-wallet/carteira` ficam como apoio: a razão entre os dois números mostra quantos entram e não registram. O número é um piso, porque um bloqueador de anúncios pode impedir a contagem.
 
