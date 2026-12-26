@@ -4,9 +4,10 @@ Anote gastos em outras moedas e veja o total em reais, com a cotação do moment
 
 **No ar:** [coin-wallet-app.netlify.app](https://coin-wallet-app.netlify.app/)
 
-<img src="./.github/telas/carteira-2026-12-25.png" width="830" alt="Carteira no computador: total de R$ 397.81 no topo, formulário de despesa, gastos por categoria em barras e a tabela com o almoço de 12 dólares convertido em 67.80 reais">
+<img src="./.github/telas/carteira-computador-2026-12-26.jpg" width="620" alt="Carteira de exemplo no computador: total de R$ 608,95 no topo, formulário de despesa, gastos por categoria em barras e a tabela com o almoço em Lisboa">
+<img src="./.github/telas/carteira-celular-2026-12-26.jpg" width="190" alt="Carteira de exemplo no celular, a 375 px: o total, o aviso de que as despesas são inventadas e o formulário">
 
-*Tela do site publicado em 25/12/2026, com dados fictícios.*
+*Telas do site no ar em 26/12/2026, na carteira de exemplo: clique em "Experimentar sem e-mail" para ver a mesma.*
 
 ## O que dá para fazer
 
