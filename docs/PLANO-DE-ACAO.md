@@ -21,7 +21,7 @@ Timebox: 40 min.
 ### Produto
 
 - **Problema e público:** quem gasta em outras moedas registra despesas e vê o total em reais, com a cotação do momento.
-- **Hipótese:** pelo menos 50% de quem entra registra uma despesa (evento `despesa-registrada`). A conta do GoatCounter ainda não existe (#24).
+- **Hipótese:** pelo menos 50% de quem entra registra uma despesa (evento `despesa-registrada`). A conta do GoatCounter existe desde 25/12/2026 (#24).
 - **O que a revisão mostrou:** o `MVP.md` declarava 11 de 12, mas três critérios não tinham a evidência que a régua pede hoje:
   - 8 (acessibilidade): só Lighthouse e um percurso por Tab feito à mão; não há axe nem teclado num teste de navegador no CI.
   - 9 (segurança): a API de alertas do Dependabot responde 403. Pela regra em decisão (engenharia#33), fica Parcial, não "Atende" só pelo audit.

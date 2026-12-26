@@ -1,6 +1,6 @@
-/* Reducer da carteira: moedas, despesas, modo de edição e último erro */
+/* Reducer da carteira: moedas, despesas, modo de edição e os erros da lista e da despesa */
 import {
-  GET_CURRENCIES_SUCCESS, REQUEST_FAILED, ADD_EXPENSE, DELETE_EXPENSE, RESTORE_EXPENSE, EDIT_EXPENSE, CANCEL_EDIT, SAVE_EDITED_EXPENSE,
+  GET_CURRENCIES_SUCCESS, CURRENCIES_FAILED, EXPENSE_FAILED, ADD_EXPENSE, DELETE_EXPENSE, RESTORE_EXPENSE, EDIT_EXPENSE, CANCEL_EDIT, SAVE_EDITED_EXPENSE,
   OPEN_EXAMPLE, LEAVE_EXAMPLE,
 } from '../actions';
 
@@ -16,12 +16,15 @@ export const nextId = (expenses) => expenses.reduce((max, e) => Math.max(max, e.
 
 const wallet = (state = INITIAL_STATE, action) => {
   switch (action.type) {
+  /* Dois erros separados: a lista de moedas que chega tarde não apaga o aviso de que a despesa não foi salva */
   case GET_CURRENCIES_SUCCESS:
-    return { ...state, currencies: action.currencies, error: undefined };
-  case REQUEST_FAILED:
-    return { ...state, error: action.message };
+    return { ...state, currencies: action.currencies, currenciesError: undefined };
+  case CURRENCIES_FAILED:
+    return { ...state, currenciesError: action.message };
+  case EXPENSE_FAILED:
+    return { ...state, expenseError: action.message };
   case ADD_EXPENSE:
-    return { ...state, error: undefined, expenses: [...state.expenses, { id: nextId(state.expenses), ...action.payload }] };
+    return { ...state, expenseError: undefined, expenses: [...state.expenses, { id: nextId(state.expenses), ...action.payload }] };
   case DELETE_EXPENSE:
     return {
       ...state,

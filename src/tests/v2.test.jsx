@@ -1,11 +1,11 @@
 /* Testes da revisão v2: ids após exclusão, falha da API de cotações, persistência e arredondamento */
 import React from 'react';
-import { screen, waitFor, fireEvent } from '@testing-library/react';
+import { act, screen, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { response as mockData } from './mockData';
 import Wallet from '../pages/Wallet';
 import walletReducer, { nextId } from '../reducers/wallet';
-import { addExpense, deleteExpense } from '../actions';
+import { addExpense, deleteExpense, fetchCurrencies } from '../actions';
 import { loadState, saveState } from '../store/persist';
 import { RATE_PLACES, convertedBRL, numberBR, parseBR, rateDate, rateOf, totalBRL, valueBR } from '../utils/money';
 import { renderWithRouterAndStore } from './testConfig';
@@ -81,6 +81,29 @@ describe('falhas de rede', () => {
     expect((await screen.findByRole('alert')).textContent).toMatch(/cotação/);
     expect(store.getState().wallet.expenses).toHaveLength(0);
     expect(screen.getByLabelText(/valor/i).value).toBe('10');
+  });
+
+  test('a lista de moedas que chega depois não apaga o aviso de cotação fora do ar', async () => {
+    let entregarMoedas;
+    vi.spyOn(global, 'fetch')
+      .mockReturnValueOnce(new Promise((resolve) => { entregarMoedas = resolve; }))
+      .mockRejectedValueOnce(new TypeError('offline'));
+    const { store } = renderWithRouterAndStore(<Wallet />, '/carteira');
+    userEvent.type(screen.getByLabelText(/valor/i), '10');
+    fireEvent.click(screen.getByRole('button', { name: /adicionar despesa/i }));
+    expect((await screen.findByRole('alert')).textContent).toMatch(/cotação/);
+    entregarMoedas({ ok: true, json: async () => mockData });
+    await screen.findByRole('option', { name: 'CAD' });
+    expect(screen.getByRole('alert').textContent).toMatch(/A despesa não foi salva/);
+    expect(store.getState().wallet.expenses).toHaveLength(0);
+  });
+
+  test('sem a lista de moedas, avisa, e o aviso sai quando ela chega', async () => {
+    vi.spyOn(global, 'fetch').mockRejectedValueOnce(new TypeError('offline')).mockResolvedValue({ ok: true, json: async () => mockData });
+    const { store } = renderWithRouterAndStore(<Wallet />, '/carteira');
+    expect((await screen.findByRole('alert')).textContent).toMatch(/carregar as moedas/);
+    await act(() => store.dispatch(fetchCurrencies()));
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 
   test('o campo Valor lê vírgula, milhar e ponto, e recusa o que não é número', () => {
