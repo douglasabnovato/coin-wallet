@@ -8,7 +8,10 @@ const composeEnhancers = (typeof window !== 'undefined' && window.__REDUX_DEVTOO
 
 const store = createStore(rootReducer, loadState(), composeEnhancers(applyMiddleware(thunk)));
 
-store.subscribe(() => saveState(store.getState()));
+/* A carteira de exemplo não é salva: não pode apagar as despesas de quem já usa o site */
+store.subscribe(() => {
+  if (!store.getState().user.example) saveState(store.getState());
+});
 
 export default store;
 /* Fim de store/index.js */

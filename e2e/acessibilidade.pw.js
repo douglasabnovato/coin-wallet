@@ -52,6 +52,27 @@ test('axe sem violações no login e na carteira vazia, em largura de desktop', 
   await semViolacoes(page);
 });
 
+test('a entrada fica legível desde o primeiro instante, sem rolagem lateral, e o exemplo passa no axe (#62)', async ({ page }) => {
+  for (const [width, reducedMotion] of [[1280, 'no-preference'], [375, 'no-preference'], [375, 'reduce'], [320, 'reduce']]) {
+    await page.setViewportSize({ width, height: 812 });
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('./');
+    const { opacas, animacoes } = await page.evaluate(() => ({
+      opacas: document.getAnimations().every((a) => a.effect.getKeyframes().every((k) => k.opacity === undefined)),
+      animacoes: document.getAnimations().length,
+    }));
+    expect(opacas, 'nenhuma animação mexe na opacidade').toBe(true);
+    if (reducedMotion === 'reduce') expect(animacoes).toBe(0);
+    await semViolacoes(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const nota = await page.locator('#login-note').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    expect(nota).toBeGreaterThanOrEqual(16);
+  }
+  await page.getByRole('button', { name: 'Experimentar sem e-mail' }).click();
+  await expect(page.getByRole('cell', { name: 'Hotel em Londres', exact: true })).toBeVisible();
+  await semViolacoes(page);
+});
+
 test('axe sem violações na carteira com despesas e com o aviso de desfazer', async ({ page }) => {
   await carteiraComDespesas(page);
   await semViolacoes(page);

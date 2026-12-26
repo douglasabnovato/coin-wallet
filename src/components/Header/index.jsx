@@ -7,6 +7,7 @@ import './index.css';
 
 function Header() {
   const email = useSelector((state) => state.user.email);
+  const isExample = useSelector((state) => state.user.example);
   const expenses = useSelector((state) => state.wallet.expenses);
 
   return (
@@ -15,7 +16,7 @@ function Header() {
         <h1>Coin Wallet</h1>
       </div>
       <div className="header-info-container">
-        <span data-testid="email-field">Email: {email || 'não informado'}</span>
+        <span data-testid="email-field">{isExample ? 'Carteira de exemplo' : `Email: ${email || 'não informado'}`}</span>
         <div className="expenses-container" aria-live="polite">
           <span>Despesa Total: R$ </span>
           <span data-testid="total-field">{numberBR(totalBRL(expenses))}</span>

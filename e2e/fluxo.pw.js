@@ -29,6 +29,33 @@ test('entra, registra uma despesa em dólar e vê o total em reais', async ({ pa
   await expect(page.getByTestId('total-field')).toHaveText('50,00');
 });
 
+/* #62: quem chega vê o que o projeto faz e experimenta sem e-mail, sem perder o que já tinha salvo */
+test('a entrada explica o projeto, e o exemplo abre sem e-mail e não toca nas despesas salvas', async ({ page }) => {
+  await entrar(page);
+  await page.getByLabel('Valor:').fill('10');
+  await page.getByLabel('Descrição:').fill('Café');
+  await page.getByRole('button', { name: 'Adicionar despesa' }).click();
+  await expect(page.getByTestId('total-field')).toHaveText('50,00');
+  await page.getByRole('link', { name: 'Sair' }).click();
+
+  await expect(page.getByText('Anote gastos em outras moedas e veja o total em reais.')).toBeVisible();
+  await expect(page.getByRole('figure')).toContainText('R$ 608,95');
+  await page.getByRole('button', { name: 'Experimentar sem e-mail' }).click();
+  await expect(page.getByTestId('total-field')).toHaveText('608,95');
+  await expect(page.getByText(/despesas são inventadas/)).toBeVisible();
+  await page.getByRole('button', { name: 'Excluir despesa Hotel em Londres' }).click();
+  await expect(page.getByTestId('total-field')).toHaveText('160,95');
+  expect(await page.evaluate(() => localStorage.getItem('coin-wallet.v1'))).not.toContain('Lisboa');
+
+  await page.getByRole('link', { name: 'Abrir a minha carteira' }).click();
+  await page.getByLabel('E-mail').fill('pessoa@example.com');
+  await page.getByLabel('Senha').fill('123456');
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await expect(page.getByRole('cell', { name: 'Café', exact: true })).toBeVisible();
+  await expect(page.getByTestId('total-field')).toHaveText('50,00');
+  await expect(page.getByText(/despesas são inventadas/)).toHaveCount(0);
+});
+
 test('com a cotação fora do ar, avisa e não salva a despesa', async ({ page }) => {
   await entrar(page);
   await page.unroute('https://economia.awesomeapi.com.br/**');
