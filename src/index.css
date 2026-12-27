@@ -23,7 +23,7 @@ body {
 .example-note { margin-bottom: 20px; padding: 14px 18px; background: #fef3c7; color: #78350f; border-radius: 8px; line-height: 1.5; }
 .example-note a { color: inherit; font-weight: 700; }
 /* Fundo branco: o texto escuro sumia sobre o gradiente escuro do body */
-.not-found { max-width: 480px; margin: 80px auto; padding: 24px 16px; background: #ffffff; border-radius: 8px; text-align: center; }
+.not-found { width: calc(100% - 32px); max-width: 480px; margin: 80px auto; padding: 24px 16px; background: #ffffff; border-radius: 8px; text-align: center; }
 .not-found a { color: #1d4ed8; }
 button.secondary { background: #e2e8f0; color: #1a202c; }
 button.danger { color: #b91c1c; }
