@@ -59,8 +59,8 @@ A implementação esperada segue este fluxo: Login → estado global com Redux �
 - 1. [Entregáveis](#entregáveis)
   - [O que deverá ser desenvolvido](#o-que-deverá-ser-desenvolvido)
   - [Desenvolvimento](#desenvolvimento)
-  - [Avaliação Automática](#avaliacao-automatica)
-- 2. [Instruções de início](#instruções-de-inicio)
+  - [Avaliação Automática](#avaliação-automática)
+- 2. [Instruções de início](#instruções-de-início)
 - 3. [Como desenvolver](#como-desenvolver)
   - [Configurando o Redux DevTools](#configurando-o-redux-devtools)
   - [Documentação da API de Cotações de Moedas](#documentação-da-api-de-cotações-de-moedas)
@@ -666,7 +666,7 @@ Crie uma página para que a pessoa usuária se identifique, com email e senha. E
 
 #### Detalhes
 
-- Projeto tem origem no repositório [betrybe](https://github.com/betrybe/douglasnovato-test)
+- Projeto tem origem no repositório betrybe/douglasnovato-test (fora do ar em 29/12/2026)
 
 
 ---
